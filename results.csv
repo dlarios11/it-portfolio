@@ -1,0 +1,5 @@
+test,observed
+before_A_B,unreachable
+after_A_B,reachable
+after_A_C,reachable
+after_A_D,unreachable
