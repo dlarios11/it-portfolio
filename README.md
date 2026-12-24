@@ -1,14 +1,31 @@
-# David Larios
-**Networking · IT support · Cybersecurity**
+# David Larios | Cybersecurity & networking
 
-I'm a cybersecurity student at University of Maryland Global Campus, expecting to graduate in fall 2027. I'm looking for a summer 2027 internship in network operations or IT support. When my team lead is away at Target, I coordinate three to eight teammates. In the lab, I focus on troubleshooting and documenting what changed.
+I’m pursuing a B.S. in Cybersecurity Technology at the University of Maryland Global Campus and seeking a **Summer 2027 internship in cybersecurity, network operations, or IT support**. At Target, I coordinate 3–8 teammates when our team lead is away.
 
-[Network lab](#01-vlan-routing-and-isolation) · [Switching](#02-trunking-across-two-switches) · [Windows](#03-windows-network-diagnostics) · [Fire TV](#04-fire-tv-launcher-troubleshooting)
+[View my portfolio](https://dlarios11.github.io/it-portfolio/) · [Run the Python check](check_lab.py) · [Inspect the test data](results.csv)
+
+| Project | What I verified |
+| --- | --- |
+| [Network segmentation](#01-vlan-routing-and-isolation) | Restored connectivity across three VLANs while keeping a fourth isolated. Passed 140/140 Packet Tracer checks. |
+| [Switching](#02-trunking-across-two-switches) | Connected student devices across two switches while keeping faculty and management traffic separate. |
+| [Windows diagnostics](#03-windows-network-diagnostics) | Identified the active adapter and measured gateway and external connectivity. |
+| [Fire TV troubleshooting](#04-fire-tv-launcher-troubleshooting) | Checked the actual Home activity and recovered about 300 MB of storage. |
 
 ## 01. VLAN routing and isolation
 **Cisco Packet Tracer · UMGC networking lab**
 
 My goal was to let three workstations communicate across VLANs while keeping a fourth isolated. A ping from A to B failed before routing was configured. They were on different /24 subnets and lacked working gateways. I configured a trunk between a Cisco 2960 switch and a Cisco 2811 router, then set up router subinterfaces for VLANs 10, 20 and 30. I left VLAN 99 outside the routed group.
+
+### Logical topology
+
+```mermaid
+flowchart TB
+    R["Cisco 2811 · Subinterfaces for VLANs 10, 20, 30"] ---|trunk| S["Cisco 2960"]
+    S --- ABC["A, B, C · Routed VLANs 10, 20, 30"]
+    S --- D["D · VLAN 99 · No router subinterface"]
+```
+
+### Connectivity tests
 
 | Path | Expected | Observed |
 | --- | --- | --- |
@@ -21,7 +38,13 @@ I reopened the saved lab and passed **140 of 140 assessment checks**. The fourth
 
 **[Python checker](check_lab.py) · [Lab data](results.csv)**
 
-**Try the offline check.** Run `python check_lab.py` with Python 3 from the repository folder. It compares the four saved observations with the expected results. It sends no traffic. To simulate a configuration mistake, save a copy of `results.csv` as `copy.csv`, change the last observation to `reachable` and run `python check_lab.py copy.csv`. The check flags the unexpected path and returns exit code 1.
+### Reproduce the results offline
+
+```bash
+python check_lab.py
+```
+
+Run `python check_lab.py` with Python 3 from the repository folder. It compares the four saved observations with the expected results. It sends no traffic. To simulate a configuration mistake, save a copy of `results.csv` as `copy.csv`, change the last observation to `reachable` and run `python check_lab.py copy.csv`. The check flags the unexpected path and returns exit code 1.
 
 ## 02. Trunking across two switches
 **Cisco Packet Tracer · Separate campus LAN simulation**
