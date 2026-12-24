@@ -1,6 +1,6 @@
 # David Larios | Cybersecurity & networking
 
-I’m pursuing a B.S. in Cybersecurity Technology at the University of Maryland Global Campus and seeking a **Summer 2027 internship in cybersecurity, network operations, or IT support**. At Target, I coordinate 3–8 teammates when our team lead is away.
+I’m pursuing a B.S. in Cybersecurity Technology at the University of Maryland Global Campus and seeking a **Summer 2027 internship in cybersecurity, network operations, or IT support**. As a Food & Beverage Expert at Target, I stock shelves, rotate products, check freshness and help guests find items. When our team lead is away, I coordinate 3–8 teammates, assign sections and adjust priorities throughout the shift.
 
 [View my portfolio](https://dlarios11.github.io/it-portfolio/) · [Run the Python check](check_lab.py) · [Inspect the test data](results.csv)
 
